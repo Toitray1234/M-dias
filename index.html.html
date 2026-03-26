@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revue de presse — Diaconesses de Reuilly</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #1a2744;
+  --navymid: #243560;
+  --blue:    #2e5fa3;
+  --bluel:   #4a7cc9;
+  --gold:    #c9933a;
+  --goldl:   #e8b86d;
+  --cream:   #f7f4ef;
+  --cream2:  #f0ece4;
+  --white:   #ffffff;
+  --text:    #1a2744;
+  --textmid: #4a5568;
+  --textlt:  #8899bb;
+  --border:  #ddd6cc;
+  --green:   #27ae60;
+  --red:     #c0392b;
+  --orange:  #e67e22;
+  --purple:  #8e44ad;
+  --teal:    #16a085;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── LAYOUT ── */
+.app { display: flex; flex-direction: column; height: 100vh; }
+.topbar {
+  background: var(--navy);
+  padding: 0 20px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  border-bottom: 3px solid var(--gold);
+}
+.topbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--white);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.topbar-brand span { color: var(--goldl); }
+.topbar-nav {
+  display: flex;
+  gap: 2px;
+  margin-left: 28px;
+}
+.nav-btn {
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+.nav-btn.active { background: rgba(201,147,58,0.18); color: var(--goldl); font-weight: 600; }
+.topbar-actions { margin-left: auto; display: flex; gap: 8px; }
+.topbar-btn {
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(201,147,58,0.4);
+  background: transparent;
+  color: var(--goldl);
+  font-size: 12px;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.topbar-btn:hover { background: rgba(201,147,58,0.12); }
+.topbar-btn.primary { background: var(--gold); color: var(--white); border-color: var(--gold); }
+.topbar-btn.primary:hover { background: var(--goldl); }
+
+.main { display: flex; flex: 1; overflow: hidden; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 210px;
+  background: var(--navymid);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 16px 10px;
+  gap: 2px;
+}
+.sb-section {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding: 8px 8px 4px;
+  margin-top: 8px;
+}
+.sb-section:first-child { margin-top: 0; }
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  transition: all 0.12s;
+  user-select: none;
+}
+.sb-item:hover { background: rgba(255,255,255,0.07); color: white; }
+.sb-item.active { background: rgba(201,147,58,0.16); color: var(--goldl); font-weight: 600; }
+.sb-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.sb-badge {
+  margin-left: auto;
+  font-size: 10px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  padding: 1px 6px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+}
+.sb-item.active .sb-badge { background: rgba(201,147,58,0.25); color: var(--goldl); }
+
+/* ── CONTENT ── */
+.content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.page { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+.page.active { display: flex; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--cream2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+}
+.stat-n { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1; }
+.stat-l { font-size: 11px; color: var(--textlt); margin-top: 3px; }
+.stat-card.gold .stat-n { color: var(--gold); }
+.stat-card.green .stat-n { color: var(--green); }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.filter-bar select, .filter-bar input {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  cursor: pointer;
+}
+.filter-bar input { width: 220px; }
+.filter-bar select:focus, .filter-bar input:focus { outline: 2px solid var(--bluel); border-color: var(--bluel); }
+.filter-sep { height: 24px; width: 1px; background: var(--border); }
+.add-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 5px;
+  border: none;
+  background: var(--navy);
+  color: var(--goldl);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.add-btn:hover { background: var(--navymid); }
+
+/* ── TABLE ── */
+.table-wrap { flex: 1; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead { position: sticky; top: 0; z-index: 2; }
+th {
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--textlt);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--cream2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 13px;
+}
+tr:hover td { background: #faf8f4; }
+.col-titre { width: 30%; }
+.col-source { width: 12%; }
+.col-rubrique { width: 14%; }
+.col-statut { width: 11%; }
+.col-mois { width: 10%; }
+.col-note { width: 20%; }
+.col-actions { width: 3%; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.p-reglem  { background: #dbeafe; color: #1e40af; }
+.p-innov   { background: #d1fae5; color: #065f46; }
+.p-social  { background: #ede9fe; color: #5b21b6; }
+.p-secteur { background: #fef3c7; color: #92400e; }
+.p-agenda  { background: #fce7f3; color: #9d174d; }
+
+.s-select { background: #d1fae5; color: #065f46; }
+.s-flag   { background: #fef3c7; color: #92400e; }
+.s-redige { background: #dbeafe; color: #1e40af; }
+.s-publie { background: #dcfce7; color: #166534; }
+.s-ecarte { background: #f3f4f6; color: #6b7280; }
+
+.statut-select {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: 'Source Sans 3', sans-serif;
+  padding: 3px 5px;
+  background: var(--cream);
+  cursor: pointer;
+  color: var(--text);
+  max-width: 110px;
+}
+.titre-cell { font-weight: 400; color: var(--text); }
+.titre-cell a { color: var(--blue); text-decoration: none; font-size: 11px; margin-left: 5px; }
+.titre-cell a:hover { text-decoration: underline; }
+.source-txt { color: var(--textmid); }
+.mois-txt { color: var(--textlt); font-size: 12px; }
+.note-txt { color: var(--textlt); font-size: 12px; font-style: italic; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--textlt);
+  padding: 3px;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1;
+}
+.action-btn:hover { background: var(--cream2); color: var(--red); }
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--textlt);
+}
+.empty-state p { font-size: 15px; margin-bottom: 8px; }
+.empty-state small { font-size: 12px; }
+.new-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: var(--textlt);
+  font-size: 13px;
+  cursor: pointer;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+.new-row:hover { background: var(--cream2); color: var(--blue); }
+
+/* ── MODAL ── */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 24px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: slideUp 0.18s ease;
+}
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--gold);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-field { display: flex; flex-direction: column; gap: 5px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { font-size: 11px; font-weight: 600; color: var(--textlt); letter-spacing: 0.5px; text-transform: uppercase; }
+.form-field input, .form-field select, .form-field textarea {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  transition: border-color 0.12s;
+}
+.form-field textarea { height: 80px; resize: vertical; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--white);
+}
+.modal-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.btn-cancel {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--cream);
+  color: var(--textmid);
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+}
+.btn-cancel:hover { background: var(--cream2); }
+.btn-save {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 5px;
+  background: var(--navy);
+  color: var(--goldl);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+}
+.btn-save:hover { background: var(--navymid); }
+
+/* ── PAGE ARCHIVES ── */
+.archives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+.archive-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.archive-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+.archive-card-hdr {
+  background: var(--navy);
+  padding: 14px 16px;
+  border-left: 4px solid var(--gold);
+}
+.archive-card-mois { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--white); font-weight: 600; }
+.archive-card-date { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.archive-card-body { padding: 12px 16px; }
+.archive-card-stat { font-size: 12px; color: var(--textmid); margin-bottom: 4px; }
+.archive-card-stat span { font-weight: 600; color: var(--navy); }
+.archive-card-actions { display: flex; gap: 6px; margin-top: 10px; }
+.archive-btn {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--textmid);
+  text-align: center;
+}
+.archive-btn:hover { background: var(--cream2); color: var(--navy); }
+.archive-btn.gold { background: var(--navy); color: var(--goldl); border-color: var(--navy); }
+.archive-btn.gold:hover { background: var(--navymid); }
+.no-archives { text-align: center; padding: 60px; color: var(--textlt); }
+
+/* ── PAGE STATS ── */
+.stats-page { padding: 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.stats-section-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--navy); margin-bottom: 10px; font-weight: 600; }
+.bar-chart { display: flex; flex-direction: column; gap: 8px; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.bar-label { width: 160px; font-size: 12px; color: var(--textmid); text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; background: var(--cream2); border-radius: 3px; height: 22px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; min-width: 30px; transition: width 0.6s ease; }
+.bar-fill span { font-size: 11px; font-weight: 600; color: white; }
+.stats-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stats-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+.stats-card .n { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--navy); }
+.stats-card .l { font-size: 12px; color: var(--textlt); margin-top: 4px; }
+
+/* ── APERCU REVUE ── */
+.preview-page { padding: 0; overflow-y: auto; flex: 1; }
+.preview-inner { max-width: 700px; margin: 0 auto; padding: 30px 20px; }
+.preview-header { border-left: 4px solid var(--gold); padding-left: 16px; margin-bottom: 28px; }
+.preview-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+.preview-meta { font-size: 12px; color: var(--textlt); margin-top: 4px; }
+.preview-section { margin-bottom: 24px; }
+.preview-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.preview-article { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+.preview-article:last-child { border-bottom: none; }
+.preview-article-title { font-weight: 600; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+.preview-article-source { font-size: 11px; color: var(--textlt); margin-bottom: 4px; }
+.preview-article-note { font-size: 13px; color: var(--textmid); font-style: italic; }
+.preview-actions { display: flex; gap: 10px; margin-bottom: 20px; }
+.preview-btn {
+  padding: 8px 18px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--textmid);
+}
+.preview-btn:hover { background: var(--cream2); }
+.preview-btn.navy { background: var(--navy); color: var(--goldl); border-color: var(--navy); }
+.preview-btn.navy:hover { background: var(--navymid); }
+.preview-btn.gold { background: var(--gold); color: white; border-color: var(--gold); }
+.preview-btn.gold:hover { background: var(--goldl); }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 14px 20px 0;
+  background: var(--white);
+  flex-shrink: 0;
+}
+.page-header h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--navy); font-weight: 600; }
+.page-header p { font-size: 12px; color: var(--textlt); margin-top: 2px; margin-bottom: 10px; }
+.page-header-border { height: 1px; background: var(--border); }
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--navy);
+  color: var(--goldl);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.2s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-brand">Diaconesses · <span>Revue de presse</span></div>
+    <div class="topbar-nav">
+      <button class="nav-btn active" onclick="showPage('suivi', this)">Suivi articles</button>
+      <button class="nav-btn" onclick="showPage('preview', this)">Aperçu revue</button>
+      <button class="nav-btn" onclick="showPage('archives', this)">Archives</button>
+      <button class="nav-btn" onclick="showPage('stats', this)">Statistiques</button>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="exportPDF()">Exporter PDF</button>
+      <button class="topbar-btn primary" onclick="openOutlook()">Envoyer par email</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-section">Statuts</div>
+      <div class="sb-item active" onclick="sbFilter('statut','',this)">
+        <div class="sb-dot" style="background:#8899bb;"></div>
+        Tous les articles
+        <span class="sb-badge" id="sb-all">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('statut','Flaggé',this)">
+        <div class="sb-dot" style="background:#BA7517;"></div>
+        Flaggés — à lire
+        <span class="sb-badge" id="sb-flag">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('statut','Sélectionné',this)">
+        <div class="sb-dot" style="background:#0F6E56;"></div>
+        Sélectionnés
+        <span class="sb-badge" id="sb-sel">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('statut','Rédigé',this)">
+        <div class="sb-dot" style="background:#185FA5;"></div>
+        Rédigés
+        <span class="sb-badge" id="sb-red">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('statut','Publié',this)">
+        <div class="sb-dot" style="background:#166534;"></div>
+        Publiés
+        <span class="sb-badge" id="sb-pub">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('statut','Écarté',this)">
+        <div class="sb-dot" style="background:#6b7280;"></div>
+        Écartés
+        <span class="sb-badge" id="sb-eca">0</span>
+      </div>
+
+      <div class="sb-section">Rubriques</div>
+      <div class="sb-item" onclick="sbFilter('rubrique','Réglementation',this)">
+        <div class="sb-dot" style="background:#1e40af;"></div>
+        Réglementation
+        <span class="sb-badge" id="sb-r1">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('rubrique','Innovation',this)">
+        <div class="sb-dot" style="background:#065f46;"></div>
+        Innovation
+        <span class="sb-badge" id="sb-r2">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('rubrique','Évolutions sociétales',this)">
+        <div class="sb-dot" style="background:#5b21b6;"></div>
+        Évolutions sociétales
+        <span class="sb-badge" id="sb-r3">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('rubrique','Secteur',this)">
+        <div class="sb-dot" style="background:#92400e;"></div>
+        Signaux sectoriels
+        <span class="sb-badge" id="sb-r4">0</span>
+      </div>
+      <div class="sb-item" onclick="sbFilter('rubrique','Agenda',this)">
+        <div class="sb-dot" style="background:#9d174d;"></div>
+        Agenda institutionnel
+        <span class="sb-badge" id="sb-r5">0</span>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- PAGE SUIVI -->
+      <div class="page active" id="page-suivi">
+        <div class="stats-bar">
+          <div class="stat-card"><div class="stat-n" id="st-total">0</div><div class="stat-l">articles suivis</div></div>
+          <div class="stat-card gold"><div class="stat-n" id="st-flag">0</div><div class="stat-l">à traiter</div></div>
+          <div class="stat-card"><div class="stat-n" id="st-sel">0</div><div class="stat-l">sélectionnés</div></div>
+          <div class="stat-card green"><div class="stat-n" id="st-pub">0</div><div class="stat-l">publiés</div></div>
+          <div class="stat-card"><div class="stat-n" id="st-mois">—</div><div class="stat-l">édition en cours</div></div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="search" placeholder="Rechercher un article…" oninput="applyFilters()">
+          <div class="filter-sep"></div>
+          <select id="flt-mois" onchange="applyFilters()">
+            <option value="">Tous les mois</option>
+          </select>
+          <select id="flt-rubrique" onchange="applyFilters()">
+            <option value="">Toutes rubriques</option>
+            <option value="Réglementation">Réglementation</option>
+            <option value="Innovation">Innovation</option>
+            <option value="Évolutions sociétales">Évolutions sociétales</option>
+            <option value="Secteur">Signaux sectoriels</option>
+            <option value="Agenda">Agenda institutionnel</option>
+          </select>
+          <select id="flt-statut" onchange="applyFilters()">
+            <option value="">Tous statuts</option>
+            <option value="Flaggé">Flaggé</option>
+            <option value="Sélectionné">Sélectionné</option>
+            <option value="Rédigé">Rédigé</option>
+            <option value="Publié">Publié</option>
+            <option value="Écarté">Écarté</option>
+          </select>
+          <button class="add-btn" onclick="openModal()">+ Nouvel article</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-titre">Titre / article</th>
+                <th class="col-source">Source</th>
+                <th class="col-rubrique">Rubrique</th>
+                <th class="col-statut">Statut</th>
+                <th class="col-mois">Mois</th>
+                <th class="col-note">Note / synthèse</th>
+                <th class="col-actions"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="new-row" onclick="openModal()">
+            <span style="font-size:16px;">+</span> Ajouter un article
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE PREVIEW -->
+      <div class="page" id="page-preview">
+        <div class="preview-page">
+          <div class="preview-inner" id="preview-content">
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE ARCHIVES -->
+      <div class="page" id="page-archives">
+        <div class="page-header">
+          <h2>Archives des revues publiées</h2>
+          <p>Retrouvez toutes les éditions précédentes — cliquez sur une carte pour l'afficher</p>
+          <div class="page-header-border"></div>
+        </div>
+        <div class="archives-grid" id="archives-grid"></div>
+      </div>
+
+      <!-- PAGE STATS -->
+      <div class="page" id="page-stats">
+        <div class="page-header">
+          <h2>Statistiques de veille</h2>
+          <p>Analyse de votre activité de suivi documentaire</p>
+          <div class="page-header-border"></div>
+        </div>
+        <div class="stats-page" id="stats-content"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJOUT/EDIT -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Ajouter un article</div>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>Titre de l'article *</label>
+        <input type="text" id="f-titre" placeholder="Ex : Décret financement APA — mars 2026">
+      </div>
+      <div class="form-field">
+        <label>Source</label>
+        <input type="text" id="f-source" placeholder="Ex : Légifrance, ANAP, Le Monde…">
+      </div>
+      <div class="form-field">
+        <label>Lien (URL)</label>
+        <input type="url" id="f-url" placeholder="https://…">
+      </div>
+      <div class="form-field">
+        <label>Rubrique</label>
+        <select id="f-rubrique">
+          <option value="Réglementation">Réglementation</option>
+          <option value="Innovation">Innovation</option>
+          <option value="Évolutions sociétales">Évolutions sociétales</option>
+          <option value="Secteur">Signaux sectoriels</option>
+          <option value="Agenda">Agenda institutionnel</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Mois de parution</label>
+        <select id="f-mois"></select>
+      </div>
+      <div class="form-field full">
+        <label>Note / synthèse (2-3 lignes)</label>
+        <textarea id="f-note" placeholder="Pourquoi cet article est pertinent, ce qu'il apporte…"></textarea>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save" onclick="saveArticle()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const MOIS_OPTS = [
+  'Janvier 2026','Février 2026','Mars 2026','Avril 2026',
+  'Mai 2026','Juin 2026','Juillet 2026','Août 2026',
+  'Septembre 2026','Octobre 2026','Novembre 2026','Décembre 2026',
+  'Janvier 2027'
+];
+const RUBRIQUES = {
+  'Réglementation':'p-reglem',
+  'Innovation':'p-innov',
+  'Évolutions sociétales':'p-social',
+  'Secteur':'p-secteur',
+  'Agenda':'p-agenda'
+};
+const STATUTS = {
+  'Flaggé':'s-flag',
+  'Sélectionné':'s-select',
+  'Rédigé':'s-redige',
+  'Publié':'s-publie',
+  'Écarté':'s-ecarte'
+};
+const RUB_COLORS = {
+  'Réglementation':'#2e5fa3',
+  'Innovation':'#16a085',
+  'Évolutions sociétales':'#8e44ad',
+  'Secteur':'#e67e22',
+  'Agenda':'#c0392b'
+};
+const SAMPLE_MOIS = 'Avril 2026';
+
+let articles = JSON.parse(localStorage.getItem('rdp_articles') || 'null') || [
+  {id:1,titre:'Décret du 14 mars — nouveaux seuils financement APA',source:'Légifrance',url:'https://legifrance.gouv.fr',rubrique:'Réglementation',statut:'Sélectionné',mois:'Avril 2026',note:'Impact direct sur les EHPAD — à intégrer en rubrique 1 de la revue'},
+  {id:2,titre:'Habitat inclusif — 4 retours d\'expérience terrain',source:'ANAP',url:'https://anap.fr',rubrique:'Innovation',statut:'Rédigé',mois:'Avril 2026',note:'Bonnes pratiques directement transposables dans nos établissements'},
+  {id:3,titre:'Réforme ASE — circulaire d\'application publiée',source:'Ministère SANTE',url:'',rubrique:'Réglementation',statut:'Flaggé',mois:'Avril 2026',note:''},
+  {id:4,titre:'Vieillissement et solitude — enquête nationale IFOP',source:'Le Monde',url:'',rubrique:'Évolutions sociétales',statut:'Sélectionné',mois:'Avril 2026',note:'Éclaire les tendances lourdes pour nos publics EHPAD et insertion'},
+  {id:5,titre:'Appel à projets ARS IDF — SSIAD innovants',source:'ARS Île-de-France',url:'',rubrique:'Agenda',statut:'Sélectionné',mois:'Avril 2026',note:'Clôture le 30 avril — à signaler en urgence aux directeurs régionaux'},
+  {id:6,titre:'Inclusion scolaire — rapport HAS 2026',source:'HAS',url:'https://has-sante.fr',rubrique:'Secteur',statut:'Flaggé',mois:'Avril 2026',note:''},
+  {id:7,titre:'PLFSS 2027 — premières orientations budgétaires',source:'Ministère',url:'',rubrique:'Réglementation',statut:'Flaggé',mois:'Mai 2026',note:''},
+  {id:8,titre:'Innovation numérique en EHPAD — benchmark ANAP',source:'ANAP',url:'',rubrique:'Innovation',statut:'Publié',mois:'Mars 2026',note:'Intégré revue mars 2026'},
+  {id:9,titre:'Réforme financement EHPAD — instruction CNSA',source:'CNSA',url:'',rubrique:'Réglementation',statut:'Publié',mois:'Mars 2026',note:'Intégré revue mars 2026'},
+  {id:10,titre:'Démographie soignante — Les Échos',source:'Les Échos',url:'',rubrique:'Évolutions sociétales',statut:'Écarté',mois:'Avril 2026',note:'Hors périmètre ce mois-ci'},
+];
+let nextId = Math.max(...articles.map(a=>a.id)) + 1;
+let editId = null;
+let activeFilter = {type:'statut', value:''};
+
+function save() { localStorage.setItem('rdp_articles', JSON.stringify(articles)); }
+
+// ── NAVIGATION ──────────────────────────────────────────
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name==='preview') renderPreview();
+  if(name==='archives') renderArchives();
+  if(name==='stats') renderStats();
+}
+
+// ── SIDEBAR FILTER ───────────────────────────────────────
+function sbFilter(type, value, el) {
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = {type, value};
+  if(type==='statut') {
+    document.getElementById('flt-statut').value = value;
+    document.getElementById('flt-rubrique').value = '';
+  } else {
+    document.getElementById('flt-rubrique').value = value;
+    document.getElementById('flt-statut').value = '';
+  }
+  document.getElementById('search').value = '';
+  renderTable();
+}
+
+// ── FILTERS ──────────────────────────────────────────────
+function applyFilters() { renderTable(); }
+
+function getFiltered() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const mois   = document.getElementById('flt-mois').value;
+  const rub    = document.getElementById('flt-rubrique').value;
+  const stat   = document.getElementById('flt-statut').value;
+  return articles.filter(a =>
+    (!search || a.titre.toLowerCase().includes(search) || (a.source||'').toLowerCase().includes(search) || (a.note||'').toLowerCase().includes(search)) &&
+    (!mois || a.mois === mois) &&
+    (!rub  || a.rubrique === rub) &&
+    (!stat || a.statut === stat)
+  );
+}
+
+// ── RENDER TABLE ─────────────────────────────────────────
+function renderTable() {
+  const tbody = document.getElementById('tbody');
+  const filtered = getFiltered();
+  updateCounts();
+
+  if(filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><p>Aucun article trouvé</p><small>Modifiez les filtres ou ajoutez un nouvel article</small></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map(a => `
+    <tr>
+      <td class="col-titre">
+        <div class="titre-cell">
+          ${a.titre}
+          ${a.url ? `<a href="${a.url}" target="_blank">↗ lien</a>` : ''}
+        </div>
+      </td>
+      <td class="col-source"><span class="source-txt">${a.source||'—'}</span></td>
+      <td class="col-rubrique"><span class="pill ${RUBRIQUES[a.rubrique]||'p-reglem'}">${a.rubrique}</span></td>
+      <td class="col-statut">
+        <select class="statut-select" onchange="changeStatut(${a.id},this.value)">
+          ${['Flaggé','Sélectionné','Rédigé','Publié','Écarté'].map(s=>`<option${s===a.statut?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td class="col-mois"><span class="mois-txt">${a.mois}</span></td>
+      <td class="col-note" title="${a.note||''}"><span class="note-txt">${a.note||'—'}</span></td>
+      <td class="col-actions">
+        <button class="action-btn" onclick="deleteArticle(${a.id})" title="Supprimer">✕</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function updateCounts() {
+  const cnt = (pred) => articles.filter(pred).length;
+  document.getElementById('sb-all').textContent  = articles.length;
+  document.getElementById('sb-flag').textContent = cnt(a=>a.statut==='Flaggé');
+  document.getElementById('sb-sel').textContent  = cnt(a=>a.statut==='Sélectionné');
+  document.getElementById('sb-red').textContent  = cnt(a=>a.statut==='Rédigé');
+  document.getElementById('sb-pub').textContent  = cnt(a=>a.statut==='Publié');
+  document.getElementById('sb-eca').textContent  = cnt(a=>a.statut==='Écarté');
+  document.getElementById('sb-r1').textContent   = cnt(a=>a.rubrique==='Réglementation');
+  document.getElementById('sb-r2').textContent   = cnt(a=>a.rubrique==='Innovation');
+  document.getElementById('sb-r3').textContent   = cnt(a=>a.rubrique==='Évolutions sociétales');
+  document.getElementById('sb-r4').textContent   = cnt(a=>a.rubrique==='Secteur');
+  document.getElementById('sb-r5').textContent   = cnt(a=>a.rubrique==='Agenda');
+
+  document.getElementById('st-total').textContent = articles.length;
+  document.getElementById('st-flag').textContent  = cnt(a=>a.statut==='Flaggé');
+  document.getElementById('st-sel').textContent   = cnt(a=>a.statut==='Sélectionné'||a.statut==='Rédigé');
+  document.getElementById('st-pub').textContent   = cnt(a=>a.statut==='Publié');
+  const moisEnCours = getMoisEnCours();
+  document.getElementById('st-mois').textContent  = moisEnCours || '—';
+
+  updateMoisDropdown();
+}
+
+function getMoisEnCours() {
+  const counts = {};
+  articles.filter(a=>a.statut!=='Publié'&&a.statut!=='Écarté').forEach(a=>{ counts[a.mois]=(counts[a.mois]||0)+1; });
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0] || '';
+}
+
+function updateMoisDropdown() {
+  const sel = document.getElementById('flt-mois');
+  const current = sel.value;
+  const moisPresents = [...new Set(articles.map(a=>a.mois))].sort((a,b)=>MOIS_OPTS.indexOf(a)-MOIS_OPTS.indexOf(b));
+  sel.innerHTML = '<option value="">Tous les mois</option>' + moisPresents.map(m=>`<option value="${m}"${m===current?' selected':''}>${m}</option>`).join('');
+}
+
+// ── CRUD ─────────────────────────────────────────────────
+function changeStatut(id, val) {
+  const a = articles.find(a=>a.id===id);
+  if(a) { a.statut = val; save(); renderTable(); toast('Statut mis à jour'); }
+}
+
+function deleteArticle(id) {
+  if(!confirm('Supprimer cet article ?')) return;
+  articles = articles.filter(a=>a.id!==id);
+  save(); renderTable(); toast('Article supprimé');
+}
+
+function openModal(id) {
+  editId = id || null;
+  const modal = document.getElementById('modal-bg');
+  const moisSel = document.getElementById('f-mois');
+  moisSel.innerHTML = MOIS_OPTS.map(m=>`<option value="${m}">${m}</option>`).join('');
+
+  if(id) {
+    const a = articles.find(a=>a.id===id);
+    document.getElementById('modal-title').textContent = 'Modifier l\'article';
+    document.getElementById('f-titre').value = a.titre;
+    document.getElementById('f-source').value = a.source||'';
+    document.getElementById('f-url').value = a.url||'';
+    document.getElementById('f-rubrique').value = a.rubrique;
+    document.getElementById('f-mois').value = a.mois;
+    document.getElementById('f-note').value = a.note||'';
+  } else {
+    document.getElementById('modal-title').textContent = 'Ajouter un article';
+    document.getElementById('f-titre').value = '';
+    document.getElementById('f-source').value = '';
+    document.getElementById('f-url').value = '';
+    document.getElementById('f-rubrique').value = 'Réglementation';
+    document.getElementById('f-mois').value = getMoisEnCours() || SAMPLE_MOIS;
+    document.getElementById('f-note').value = '';
+  }
+  modal.classList.add('open');
+  document.getElementById('f-titre').focus();
+}
+
+function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
+
+function saveArticle() {
+  const titre = document.getElementById('f-titre').value.trim();
+  if(!titre) { alert('Le titre est obligatoire.'); return; }
+  const data = {
+    titre,
+    source: document.getElementById('f-source').value.trim(),
+    url:    document.getElementById('f-url').value.trim(),
+    rubrique: document.getElementById('f-rubrique').value,
+    mois:   document.getElementById('f-mois').value,
+    note:   document.getElementById('f-note').value.trim(),
+  };
+  if(editId) {
+    const a = articles.find(a=>a.id===editId);
+    Object.assign(a, data);
+    toast('Article modifié');
+  } else {
+    articles.unshift({id: nextId++, statut: 'Flaggé', ...data});
+    toast('Article ajouté');
+  }
+  save(); closeModal(); renderTable();
+}
+
+// ── PREVIEW ──────────────────────────────────────────────
+function renderPreview() {
+  const moisEnCours = getMoisEnCours() || SAMPLE_MOIS;
+  const articlesRevue = articles.filter(a=>a.mois===moisEnCours && (a.statut==='Sélectionné'||a.statut==='Rédigé'));
+  const rubriques = ['Réglementation','Innovation','Évolutions sociétales','Secteur','Agenda'];
+  const nomRub = {'Secteur':'Signaux sectoriels par secteur','Agenda':'Agenda institutionnel'};
+
+  let html = `
+    <div class="preview-actions">
+      <button class="preview-btn navy" onclick="exportPDF()">Exporter en PDF</button>
+      <button class="preview-btn gold" onclick="openOutlook()">Ouvrir dans Outlook</button>
+      <button class="preview-btn" onclick="archiveRevue('${moisEnCours}')">Archiver cette édition</button>
+    </div>
+    <div class="preview-header">
+      <div class="preview-title">Revue de presse — ${moisEnCours}</div>
+      <div class="preview-meta">Fondation Les Diaconesses de Reuilly · ${articlesRevue.length} article${articlesRevue.length>1?'s':''} sélectionné${articlesRevue.length>1?'s':''}</div>
+    </div>`;
+
+  rubriques.forEach(rub => {
+    const arts = articlesRevue.filter(a=>a.rubrique===rub);
+    if(!arts.length) return;
+    html += `<div class="preview-section">
+      <div class="preview-section-title">${nomRub[rub]||rub}</div>`;
+    arts.forEach(a => {
+      html += `<div class="preview-article">
+        <div class="preview-article-title">${a.titre}${a.url?` <a href="${a.url}" target="_blank" style="font-size:11px;color:#4a7cc9;">↗</a>`:''}</div>
+        <div class="preview-article-source">${a.source||''}</div>
+        ${a.note?`<div class="preview-article-note">${a.note}</div>`:''}
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  if(!articlesRevue.length) {
+    html += `<div style="text-align:center;padding:40px;color:var(--textlt);">
+      <p style="font-size:15px;">Aucun article sélectionné pour ${moisEnCours}</p>
+      <p style="font-size:12px;margin-top:8px;">Passez des articles en statut "Sélectionné" ou "Rédigé" pour les voir apparaître ici.</p>
+    </div>`;
+  }
+  document.getElementById('preview-content').innerHTML = html;
+}
+
+// ── ARCHIVES ─────────────────────────────────────────────
+function archiveRevue(mois) {
+  const arts = articles.filter(a=>a.mois===mois&&(a.statut==='Sélectionné'||a.statut==='Rédigé'||a.statut==='Publié'));
+  const stored = JSON.parse(localStorage.getItem('rdp_archives')||'[]');
+  const exists = stored.findIndex(a=>a.mois===mois);
+  const entry = { mois, date: new Date().toLocaleDateString('fr-FR'), articles: arts };
+  if(exists>=0) stored[exists]=entry; else stored.unshift(entry);
+  localStorage.setItem('rdp_archives', JSON.stringify(stored));
+  arts.forEach(a=>{ const orig=articles.find(x=>x.id===a.id); if(orig) orig.statut='Publié'; });
+  save(); renderTable(); toast(`Édition ${mois} archivée`);
+}
+
+function renderArchives() {
+  const stored = JSON.parse(localStorage.getItem('rdp_archives')||'[]');
+  const grid = document.getElementById('archives-grid');
+  if(!stored.length) {
+    grid.innerHTML = `<div class="no-archives" style="grid-column:1/-1;"><p style="font-size:15px;color:var(--textlt);">Aucune archive</p><p style="font-size:12px;margin-top:6px;color:var(--textlt);">Archivez une édition depuis l'onglet "Aperçu revue"</p></div>`;
+    return;
+  }
+  grid.innerHTML = stored.map(a=>`
+    <div class="archive-card">
+      <div class="archive-card-hdr">
+        <div class="archive-card-mois">${a.mois}</div>
+        <div class="archive-card-date">Archivé le ${a.date}</div>
+      </div>
+      <div class="archive-card-body">
+        <div class="archive-card-stat"><span>${a.articles.length}</span> articles publiés</div>
+        <div class="archive-card-stat"><span>${[...new Set(a.articles.map(x=>x.rubrique))].length}</span> rubriques couvertes</div>
+        <div class="archive-card-actions">
+          <div class="archive-btn" onclick="previewArchive('${a.mois}')">Consulter</div>
+          <div class="archive-btn gold" onclick="emailArchive('${a.mois}')">Email</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function previewArchive(mois) {
+  showPage('preview', document.querySelectorAll('.nav-btn')[1]);
+  const stored = JSON.parse(localStorage.getItem('rdp_archives')||'[]');
+  const entry = stored.find(a=>a.mois===mois);
+  if(!entry) return;
+  const rubriques = ['Réglementation','Innovation','Évolutions sociétales','Secteur','Agenda'];
+  const nomRub = {'Secteur':'Signaux sectoriels','Agenda':'Agenda institutionnel'};
+  let html = `<div class="preview-header"><div class="preview-title">Revue de presse — ${mois}</div><div class="preview-meta">Archive · ${entry.articles.length} articles</div></div>`;
+  rubriques.forEach(rub => {
+    const arts = entry.articles.filter(a=>a.rubrique===rub);
+    if(!arts.length) return;
+    html += `<div class="preview-section"><div class="preview-section-title">${nomRub[rub]||rub}</div>`;
+    arts.forEach(a => {
+      html += `<div class="preview-article"><div class="preview-article-title">${a.titre}</div><div class="preview-article-source">${a.source||''}</div>${a.note?`<div class="preview-article-note">${a.note}</div>`:''}</div>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('preview-content').innerHTML = html;
+}
+
+function emailArchive(mois) {
+  const stored = JSON.parse(localStorage.getItem('rdp_archives')||'[]');
+  const entry = stored.find(a=>a.mois===mois);
+  if(!entry) return;
+  buildEmailAndOpen(mois, entry.articles);
+}
+
+// ── EMAIL ─────────────────────────────────────────────────
+function openOutlook() {
+  const moisEnCours = getMoisEnCours() || SAMPLE_MOIS;
+  const arts = articles.filter(a=>a.mois===moisEnCours&&(a.statut==='Sélectionné'||a.statut==='Rédigé'));
+  buildEmailAndOpen(moisEnCours, arts);
+}
+
+function buildEmailAndOpen(mois, arts) {
+  const rubriques = ['Réglementation','Innovation','Évolutions sociétales','Secteur','Agenda'];
+  const nomRub = {'Secteur':'Signaux sectoriels','Agenda':'Agenda institutionnel'};
+  let body = `Revue de presse — ${mois}\nFondation Les Diaconesses de Reuilly\n\n`;
+  rubriques.forEach(rub => {
+    const section = arts.filter(a=>a.rubrique===rub);
+    if(!section.length) return;
+    body += `— ${nomRub[rub]||rub} —\n`;
+    section.forEach(a => {
+      body += `• ${a.titre} (${a.source||''})`;
+      if(a.url) body += ` — ${a.url}`;
+      body += '\n';
+      if(a.note) body += `  ${a.note}\n`;
+      body += '\n';
+    });
+  });
+  body += `\n---\nRevue de presse interne — Fondation Les Diaconesses de Reuilly`;
+  const subject = encodeURIComponent(`Revue de presse — ${mois}`);
+  const bodyEnc = encodeURIComponent(body);
+  window.location.href = `mailto:?subject=${subject}&body=${bodyEnc}`;
+  toast('Outlook ouvert avec la revue pré-remplie');
+}
+
+// ── STATS ─────────────────────────────────────────────────
+function renderStats() {
+  const total = articles.length;
+  const byRub = {};
+  const byMois = {};
+  const byStat = {};
+  articles.forEach(a => {
+    byRub[a.rubrique] = (byRub[a.rubrique]||0)+1;
+    byMois[a.mois] = (byMois[a.mois]||0)+1;
+    byStat[a.statut] = (byStat[a.statut]||0)+1;
+  });
+  const maxRub = Math.max(...Object.values(byRub), 1);
+  const rubriquesOrder = ['Réglementation','Innovation','Évolutions sociétales','Secteur','Agenda'];
+  const nomRub = {'Secteur':'Signaux sectoriels','Agenda':'Agenda institutionnel'};
+
+  let html = `
+    <div class="stats-cards">
+      <div class="stats-card"><div class="n">${total}</div><div class="l">articles suivis au total</div></div>
+      <div class="stats-card"><div class="n">${byStat['Publié']||0}</div><div class="l">articles publiés</div></div>
+      <div class="stats-card"><div class="n">${byStat['Flaggé']||0}</div><div class="l">en attente de traitement</div></div>
+      <div class="stats-card"><div class="n">${JSON.parse(localStorage.getItem('rdp_archives')||'[]').length}</div><div class="l">éditions archivées</div></div>
+    </div>
+    <div>
+      <div class="stats-section-title">Articles par rubrique</div>
+      <div class="bar-chart">`;
+  rubriquesOrder.forEach(rub => {
+    const n = byRub[rub]||0;
+    const pct = Math.round(n/maxRub*100);
+    html += `<div class="bar-row">
+      <span class="bar-label">${nomRub[rub]||rub}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${RUB_COLORS[rub]};"><span>${n}</span></div></div>
+    </div>`;
+  });
+  html += `</div></div>
+    <div>
+      <div class="stats-section-title">Répartition par statut</div>
+      <div class="bar-chart">`;
+  const statOrder = ['Flaggé','Sélectionné','Rédigé','Publié','Écarté'];
+  const statColors = {'Flaggé':'#BA7517','Sélectionné':'#0F6E56','Rédigé':'#185FA5','Publié':'#166534','Écarté':'#6b7280'};
+  const maxStat = Math.max(...statOrder.map(s=>byStat[s]||0), 1);
+  statOrder.forEach(s => {
+    const n = byStat[s]||0;
+    const pct = Math.round(n/maxStat*100);
+    html += `<div class="bar-row">
+      <span class="bar-label">${s}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${statColors[s]};"><span>${n}</span></div></div>
+    </div>`;
+  });
+  html += `</div></div>`;
+  document.getElementById('stats-content').innerHTML = html;
+}
+
+// ── EXPORT PDF ────────────────────────────────────────────
+function exportPDF() {
+  toast('Utilisez Fichier → Imprimer → Enregistrer en PDF dans votre navigateur');
+  setTimeout(()=>window.print(), 800);
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ── KEYBOARD ─────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') closeModal();
+  if((e.ctrlKey||e.metaKey) && e.key==='n') { e.preventDefault(); openModal(); }
+});
+document.getElementById('modal-bg').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+// ── INIT ──────────────────────────────────────────────────
+renderTable();
+updateCounts();
+</script>
+</body>
+</html>
